@@ -19,6 +19,11 @@ Optional:
     - throughput
     - autoscale_settings (block):
         - max_throughput (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -42,6 +47,12 @@ EOT
     })
     autoscale_settings = optional(object({
       max_throughput = optional(number)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
