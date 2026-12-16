@@ -82,6 +82,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.cosmosdb_cassandra_tables : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.cassandra_keyspace_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.cosmosdb_cassandra_tables : (
         v.default_ttl == null || (v.default_ttl >= -1)
       )
     ])
@@ -133,7 +141,7 @@ EOT
         v.schema.cluster_key == null || alltrue([for item in v.schema.cluster_key : (contains(["Asc", "Desc"], item.order_by))])
       )
     ])
-    error_message = "must be one of: Asc, Desc"
+    error_message = "must be one of: \"Asc\", \"Desc\""
   }
   validation {
     condition = alltrue([
@@ -151,6 +159,5 @@ EOT
     ])
     error_message = "all of: must be at least 1000; must be divisible by 1000"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
